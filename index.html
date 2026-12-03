@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paper Pop-up Books · 纸间立体书双卷</title>
+  <style>
+    :root {
+      --bg: #f4efe6;
+      --paper: #fbf8f2;
+      --ink: #2b2622;
+      --muted: #7a7066;
+      --accent: #a65c3a;
+      --border: rgba(43, 38, 34, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Serif SC", "Helvetica Neue", sans-serif;
+      overflow: hidden;
+    }
+    .shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 20px;
+      background: rgba(251, 248, 242, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 10;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .brand h1 {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .brand span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(43, 38, 34, 0.05);
+      padding: 4px;
+      border-radius: 999px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-weight: 500;
+    }
+    .tab-btn.active {
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: 0 2px 8px rgba(43, 38, 34, 0.08);
+    }
+    .open-raw {
+      font-size: 12px;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 6px 12px;
+      border: 1px solid rgba(166, 92, 58, 0.28);
+      border-radius: 999px;
+      transition: background 0.2s ease;
+    }
+    .open-raw:hover {
+      background: rgba(166, 92, 58, 0.08);
+    }
+    .stage {
+      flex: 1;
+      position: relative;
+      background: var(--bg);
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <h1>纸间立体书 · Pop-up Books</h1>
+        <span>交互式折纸建筑双卷</span>
+      </div>
+      <nav class="tabs" aria-label="选择立体书">
+        <button class="tab-btn active" data-src="paper-cottage.html">第一卷 · 纸间小屋</button>
+        <button class="tab-btn" data-src="tsinghua-popup.html">第二卷 · 指尖清华</button>
+      </nav>
+      <a id="rawLink" class="open-raw" href="paper-cottage.html" target="_blank" rel="noopener">独立全屏打开 ↗</a>
+    </header>
+    <main class="stage">
+      <iframe id="bookFrame" src="paper-cottage.html" title="立体书交互画布"></iframe>
+    </main>
+  </div>
+  <script>
+    const buttons = document.querySelectorAll('.tab-btn');
+    const frame = document.getElementById('bookFrame');
+    const rawLink = document.getElementById('rawLink');
+
+    function selectBook(src) {
+      frame.src = src;
+      rawLink.href = src;
+      buttons.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.src === src);
+      });
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => selectBook(btn.dataset.src));
+    });
+  </script>
+</body>
+</html>
